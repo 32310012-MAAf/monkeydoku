@@ -1,5 +1,23 @@
+import 'package:flutter/material.dart';
+
 import 'SedokuGenerator.dart';
 class SedokuGame{
+  List<List<int>> _masterlist = [] , _slavelist = [];
+  int _difficulty = 0, _hit = 0, _score = 0, _remainingcells = 0;
+
+  SedokuGame(int difficulty){
+    newGame(difficulty);
+  }
+  bool get complete => _remainingcells == 0;
+  int get score => _score;
+  List<List<int>> get slavelist => _slavelist;
+
+  void hit(){
+    _hit++;
+    }
+  void miss(){
+    _hit = 0;
+  }
 
   int multiplierFunc(int hit){
     int multiplier = 1;
@@ -28,11 +46,26 @@ class SedokuGame{
     return cords;
   } 
   
+  bool checker(int x,int y,int guess){
+    if(_slavelist[x][y] != 0) return false;
+    if(guess == _masterlist[x][y]){
+      _slavelist[x][y] = guess;
+      _score = scoreSum(_score, multiplierFunc(_hit));
+      hit();
+      _remainingcells--;
+      if(_remainingcells == 0)
+        _score+= 100;
+      return true;
+      }
+    miss();
+    return false;
+  }
+
   List<List<int>> popper(List<List<int>> topop,int popcount){ 
     while(popcount > 0){
       List<int> xy = getCoordinates();
 
-      if(top[xy[0]][xy[1]] != 0){
+      if(topop[xy[0]][xy[1]] != 0){
         topop[xy[0]][xy[1]] = 0;
         popcount-- ;}
       else{
@@ -43,10 +76,14 @@ class SedokuGame{
     return topop;
     // function is used to set the difficulty by popping more
   }
-  void sedokuBase(int difficulty){
-
-    List<List<int>> masterlist = SedokuGenerator().genSedokuGrid();
-    List<List<int>> slavelist = popper(masterlist,difficulty);
+  void newGame(int difficulty){
+    _difficulty = difficulty;
+    _remainingcells = difficulty;
+    _score = 0;
+    _hit = 0;
+    _masterlist = SedokuGenerator().genSedokuGrid();
+    //_slavelist = popper(_masterlist,difficulty);
+    _slavelist = popper(_masterlist.map((row) => List<int>.from(row)).toList(),difficulty); // suggested debug by LLM gemini
 
     // should put a function in here that receives input though this might need a constructor to function better
     // that should compare to the slave to the masters and increase the score  so using scoreSum(score,multiplier(hit))
