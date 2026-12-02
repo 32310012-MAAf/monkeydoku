@@ -1,13 +1,60 @@
+import 'SedokuGenerator.dart';
 class SedokuGame{
 
+  int multiplierFunc(int hit){
+    int multiplier = 1;
+    for(int i = 0; i < hit; i++)
+    multiplier *= 2;
+    return multiplier;
+  }
 
-int score(){}
-// score system
-// score converts to currency currency will be used in project 2 for database keep it empty for now
-int sedokubase(){}
-// get a master sedoku and clone it into a slave one and then pop random variables 
-// that should get us to have a functional set that has the game running
-// means flutter would be the next step after this
+  int scoreSum(int score, int multiplier){
+    score += 2 * multiplier;
+    return score;
+  }
+
+    // score system
+    // score converts to currency currency will be used in project 2 for database keep it empty for now
+  List<int> getCoordinates(){
+    List<int> cords = [0,0];
+    List<int> numbers = [0,1,2,3,4,5,6,7,8];
+    List<int> rand = numbers..shuffle();
+    int number = rand.removeLast();
+
+    cords[0] = number;
+    rand = numbers..shuffle();
+    number = rand.removeLast();
+    cords[1] = number;
+    return cords;
+  } 
+  
+  List<List<int>> popper(List<List<int>> topop,int popcount){ 
+    while(popcount > 0){
+      List<int> xy = getCoordinates();
+
+      if(top[xy[0]][xy[1]] != 0){
+        topop[xy[0]][xy[1]] = 0;
+        popcount-- ;}
+      else{
+        List<int> xy = getCoordinates();
+      }
+
+    }
+    return topop;
+    // function is used to set the difficulty by popping more
+  }
+  void sedokuBase(int difficulty){
+
+    List<List<int>> masterlist = SedokuGenerator().genSedokuGrid();
+    List<List<int>> slavelist = popper(masterlist,difficulty);
+
+    // should put a function in here that receives input though this might need a constructor to function better
+    // that should compare to the slave to the masters and increase the score  so using scoreSum(score,multiplier(hit))
+    // should either make a hit or miss function but i think it would fit better here
+  }
+    // get a master sedoku and clone it into a slave one and then pop random variables 
+    // that should get us to have a functional set that has the game running
+    // means flutter would be the next step after this
 
 
 

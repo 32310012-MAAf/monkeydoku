@@ -31,7 +31,7 @@ class SedokuGenerator {
           forbidden.add(pGy2[k][j]);
         }
       difference = allowed.where((n) => !forbidden.contains(n)).toList();
-      if (difference.isEmpty) return []; 
+      if (difference.isEmpty) return []; //suggested by LLM gemini
       selectedNum = difference.removeLast();
       allowed.remove(selectedNum);
       normalGrid[i][j] = selectedNum;
@@ -67,6 +67,7 @@ List<List<int>> gigaGrid = List.generate(9, (_) => List.filled(9, 0), growable: 
     //1,2,3
     //4,5,6
     //7,8,9
+    do {
     one = genMasterGrid();
     five = genMasterGrid();
     nine = genMasterGrid();
@@ -76,6 +77,8 @@ List<List<int>> gigaGrid = List.generate(9, (_) => List.filled(9, 0), growable: 
     six = genNormalGrid(pGx1 : four,pGx2 : five,pGy1 : three,pGy2 : nine);
     seven = genNormalGrid(pGx1 : nine,pGy1 : one,pGy2 : four);
     eight = genNormalGrid(pGx1 : seven,pGx2 : nine,pGy1 : five,pGy2 : two);
+    } while (two.isEmpty ||three.isEmpty ||four.isEmpty ||
+    six.isEmpty ||seven.isEmpty ||eight.isEmpty); //do while loop suggested by LLM gemini
 
     fullGrid = gridder(one,two,three,four,five,six,seven,eight,nine);
     return fullGrid;
