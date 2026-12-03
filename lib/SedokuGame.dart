@@ -83,7 +83,7 @@ class SedokuGame{
     _hit = 0;
     _masterlist = SedokuGenerator().genSedokuGrid();
     //_slavelist = popper(_masterlist,difficulty);
-    _slavelist = popper(_masterlist.map((row) => List<int>.from(row)).toList(),difficulty); // suggested debug by LLM gemini
+    _slavelist = popper(_masterlist.map((row) => List<int>.from(row)).toList(),_difficulty); // suggested debug by LLM gemini
 
     // should put a function in here that receives input though this might need a constructor to function better
     // that should compare to the slave to the masters and increase the score  so using scoreSum(score,multiplier(hit))
